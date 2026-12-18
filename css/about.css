@@ -196,3 +196,223 @@
         font-size: clamp(2.8rem, 10vw, 4rem);
     }
 }
+
+/* ========================================
+   INTERESTS AND PASSIONS
+======================================== */
+
+.about-interests {
+    position: relative;
+    border-top: 1px solid var(--border);
+    background:
+        radial-gradient(
+            ellipse at 80% 20%,
+            rgba(39, 75, 130, 0.12),
+            transparent 60%
+        ),
+        var(--void);
+}
+
+.interests-heading {
+    max-width: 650px;
+    margin-bottom: 65px;
+}
+
+.interests-heading h2 {
+    margin-top: 25px;
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 400;
+    line-height: 1.05;
+}
+
+.interests-heading h2 span {
+    color: var(--stellar);
+    font-style: italic;
+}
+
+.interests-heading p {
+    max-width: 480px;
+    margin-top: 25px;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.interests-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+}
+
+.interest-card {
+    position: relative;
+    min-height: 290px;
+    padding: 40px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: rgba(11, 20, 40, 0.25);
+    transition: background var(--transition);
+}
+
+.interest-card:hover {
+    background: rgba(20, 36, 66, 0.45);
+}
+
+.interest-number {
+    position: absolute;
+    top: 35px;
+    right: 35px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.interest-symbol {
+    display: block;
+    margin-bottom: 25px;
+    color: var(--gold);
+    font-size: 27px;
+}
+
+.interest-card h3 {
+    margin-bottom: 15px;
+    font-size: 32px;
+    font-weight: 500;
+}
+
+.interest-card p {
+    max-width: 420px;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.interest-caption {
+    display: block;
+    margin-top: 30px;
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    color: var(--stellar);
+}
+
+@media (max-width: 700px) {
+    .interests-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .interest-card {
+        min-height: 260px;
+        padding: 30px;
+    }
+
+    .interests-heading {
+        margin-bottom: 40px;
+    }
+}
+
+/* ========================================
+   WHAT DRIVES ME
+======================================== */
+
+.about-drive {
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid var(--border);
+    background:
+        radial-gradient(
+            ellipse at 75% 50%,
+            rgba(39, 75, 130, 0.17),
+            transparent 65%
+        ),
+        #080E1D;
+}
+
+.drive-container {
+    display: grid;
+    grid-template-columns: 0.6fr 1.4fr;
+    gap: 80px;
+}
+
+.drive-label {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.drive-coordinate {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+}
+
+.drive-content {
+    max-width: 850px;
+}
+
+.drive-star {
+    display: inline-block;
+    margin-bottom: 30px;
+    color: var(--gold);
+    font-size: 30px;
+    text-shadow: 0 0 20px rgba(189, 164, 119, 0.5);
+}
+
+.drive-content h2 {
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 400;
+    line-height: 1.08;
+}
+
+.drive-content h2 span {
+    color: var(--stellar);
+    font-style: italic;
+}
+
+.drive-content p {
+    max-width: 620px;
+    margin-top: 28px;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.drive-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 35px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--gold);
+    color: var(--moonlight);
+    font-size: 12px;
+    transition: var(--transition);
+}
+
+.drive-link span {
+    color: var(--gold);
+    transition: transform var(--transition);
+}
+
+.drive-link:hover {
+    color: var(--stellar);
+}
+
+.drive-link:hover span {
+    transform: translate(4px, -4px);
+}
+
+@media (max-width: 700px) {
+    .drive-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .drive-coordinate {
+        margin-top: 15px;
+    }
+
+    .drive-content h2 {
+        font-size: clamp(2.8rem, 10vw, 4.5rem);
+    }
+}
