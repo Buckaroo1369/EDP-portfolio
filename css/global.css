@@ -472,3 +472,58 @@ p {
         line-height: 1.8;
     }
 }
+
+
+/* ========================================
+   CVT — GALAXY BACKGROUND
+   Two fixed layers sit behind every page:
+   the nebula glow (below) and the star canvas
+   drawn by js/galaxy.js.
+======================================== */
+
+.galaxy-nebula {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+
+    /* Soft clouds of color: blue, indigo, a hint of gold,
+       and a faint diagonal band like the Milky Way. */
+    background:
+        radial-gradient(ellipse 55% 45% at 18% 12%, rgba(102, 140, 203, 0.20), transparent 70%),
+        radial-gradient(ellipse 50% 40% at 85% 28%, rgba(88, 76, 180, 0.16), transparent 70%),
+        radial-gradient(ellipse 60% 40% at 55% 95%, rgba(189, 164, 119, 0.08), transparent 70%),
+        linear-gradient(
+            115deg,
+            transparent 30%,
+            rgba(199, 213, 234, 0.045) 50%,
+            transparent 70%
+        );
+
+    animation: nebula-drift 70s ease-in-out infinite alternate;
+}
+
+.galaxy-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+@keyframes nebula-drift {
+    from {
+        transform: translate(-1.5%, -1%) scale(1);
+    }
+
+    to {
+        transform: translate(1.5%, 1%) scale(1.12);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .galaxy-nebula {
+        animation: none;
+    }
+}
