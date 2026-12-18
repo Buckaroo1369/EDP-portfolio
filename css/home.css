@@ -271,6 +271,31 @@
     animation: orbit-spin 22s linear infinite;
 }
 
+/* THE COMET TAIL
+   A bright arc that fades out behind the star. The star sits at the
+   3 o'clock position (90deg) and travels clockwise, so the tail
+   stretches back toward 12 o'clock and fades to nothing at 30deg. */
+
+.orbit-spinner::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: 50%;
+
+    background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        transparent 30deg,
+        rgba(199, 213, 234, 0.85) 89deg,
+        transparent 90deg,
+        transparent 360deg
+    );
+
+    /* Hides everything except a thin band along the edge, leaving just the arc. */
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+}
+
 .orbit-arm {
     position: absolute;
     top: 50%;
@@ -293,14 +318,55 @@
        and its squash (scaleY 0.92 becomes 1 / 0.92 = 1.087). */
     transform: translate(-50%, -50%) scaleY(1.087) rotate(20deg);
 
-    background: var(--stardust);
+    /* Light spilling out of the sparkle. */
+    filter:
+        drop-shadow(0 0 3px #FFFFFF)
+        drop-shadow(0 0 8px var(--stellar));
+}
 
-    /* A four-pointed sparkle instead of a text glyph, so it looks
-       the same on every device and font. */
+/* THE SPARKLE
+   A four-pointed star instead of a text glyph, so it looks
+   the same on every device and font. It pulses gently. */
+
+.orbit-star::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--stardust);
     clip-path: polygon(
         50% 0%, 62% 38%, 100% 50%, 62% 62%,
         50% 100%, 38% 62%, 0% 50%, 38% 38%
     );
+    animation: star-pulse 3s ease-in-out infinite;
+}
+
+/* THE HALO
+   A soft blue glow sitting behind the sparkle. */
+
+.orbit-star::after {
+    content: "";
+    position: absolute;
+    inset: -13px;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(102, 140, 203, 0.55) 0%,
+        rgba(102, 140, 203, 0.18) 40%,
+        transparent 70%
+    );
+}
+
+@keyframes star-pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.85;
+    }
+
+    50% {
+        transform: scale(1.25);
+        opacity: 1;
+    }
 }
 
 @keyframes orbit-spin {
@@ -513,7 +579,8 @@
 
 @media (prefers-reduced-motion: reduce) {
     .orbit-spinner,
-    .orbit-arm {
+    .orbit-arm,
+    .orbit-star::before {
         animation: none;
     }
 
