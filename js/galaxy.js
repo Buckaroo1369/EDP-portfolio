@@ -23,6 +23,57 @@ const SHOOTING_STAR_DELAY = [6000, 14000];   // ms between shooting stars
 
 
 /* ----------------------------------------
+   CONSTELLATIONS
+   Star positions come from the real sky (RA / Dec), flattened
+   into a 0-1 box. x runs left to right across the shape and
+   y runs top to bottom, both measured in "widths", so
+   `aspect` is the shape's height divided by its width.
+---------------------------------------- */
+
+const CONSTELLATION_FADE_IN = 2500;     // ms for the lines to glow in
+const CONSTELLATION_PARALLAX = 0.04;    // they drift less than the stars, being far away
+
+const CONSTELLATION_STAR_SIZES = { small: 1.4, mid: 2.0, big: 2.8 };
+
+// LEO: the lion, for the zodiac sign. Gold, like the sun that rules it.
+
+const LEO = {
+    name: "LEO",
+    symbol: "\u264C\uFE0E",
+    color: "189, 164, 119",
+    anchor: { x: 0.64, y: 0.12 },   // top-left corner, as a fraction of the screen
+    aspect: 0.483,
+
+    stars: {
+        regulus:  { x: 0.817, y: 0.483, size: "big" },     // the lion's heart
+        eta:      { x: 0.826, y: 0.318, size: "small" },
+        algieba:  { x: 0.723, y: 0.212, size: "mid" },
+        adhafera: { x: 0.750, y: 0.089, size: "small" },
+        rasalas:  { x: 0.944, y: 0.000, size: "small" },
+        algenubi: { x: 1.000, y: 0.077, size: "small" },   // these first six make the "sickle", the mane
+        zosma:    { x: 0.283, y: 0.189, size: "mid" },
+        chertan:  { x: 0.282, y: 0.364, size: "small" },
+        denebola: { x: 0.000, y: 0.393, size: "big" }      // the tail
+    },
+
+    lines: [
+        ["regulus", "eta"],
+        ["eta", "algieba"],
+        ["algieba", "adhafera"],
+        ["adhafera", "rasalas"],
+        ["rasalas", "algenubi"],
+        ["algieba", "zosma"],
+        ["zosma", "denebola"],
+        ["denebola", "chertan"],
+        ["chertan", "zosma"],
+        ["chertan", "regulus"]
+    ]
+};
+
+const CONSTELLATIONS = [LEO];
+
+
+/* ----------------------------------------
    SETUP
 ---------------------------------------- */
 
@@ -37,7 +88,8 @@ function startGalaxy() {
         stars: [],
         shootingStar: null,
         nextShootingStarAt: 0,
-        reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+        startedAt: performance.now()
     };
 
     createNebulaLayer();
@@ -215,6 +267,104 @@ function drawShootingStar(context, galaxy, now) {
 
 
 /* ----------------------------------------
+   CONSTELLATION DRAWING
+---------------------------------------- */
+
+function getConstellationScale(screenWidth) {
+
+    // Phones get a bigger share of the screen so the shapes stay readable.
+    if (screenWidth < 700) {
+        return screenWidth * 0.5;
+    }
+
+    return Math.min(screenWidth * 0.28, 400);
+}
+
+function drawConstellations(galaxy, context, time) {
+
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    const scale = getConstellationScale(width);
+
+    // Lines and stars slowly glow in after the page loads.
+    const fade = galaxy.reducedMotion
+        ? 1
+        : Math.min(1, (time - galaxy.startedAt) / CONSTELLATION_FADE_IN);
+
+    CONSTELLATIONS.forEach(constellation => {
+        drawConstellation(context, constellation, { width, height, scale, fade, time });
+    });
+}
+
+function drawConstellation(context, constellation, view) {
+
+    // Where the constellation's top-left corner sits right now.
+    const originX = constellation.anchor.x * view.width;
+    const originY = constellation.anchor.y * view.height - window.scrollY * CONSTELLATION_PARALLAX;
+
+    // Turns a star's 0-1 position into real screen pixels.
+    const toScreen = star => ({
+        x: originX + star.x * view.scale,
+        y: originY + star.y * view.scale
+    });
+
+    drawConstellationLines(context, constellation, toScreen, view.fade);
+    drawConstellationStars(context, constellation, toScreen, view);
+    drawConstellationLabel(context, constellation, originX, originY, view);
+}
+
+function drawConstellationLines(context, constellation, toScreen, fade) {
+
+    context.strokeStyle = `rgba(${constellation.color}, ${0.28 * fade})`;
+    context.lineWidth = 1;
+
+    constellation.lines.forEach(([fromName, toName]) => {
+        const from = toScreen(constellation.stars[fromName]);
+        const to = toScreen(constellation.stars[toName]);
+
+        context.beginPath();
+        context.moveTo(from.x, from.y);
+        context.lineTo(to.x, to.y);
+        context.stroke();
+    });
+}
+
+function drawConstellationStars(context, constellation, toScreen, view) {
+
+    Object.values(constellation.stars).forEach((star, index) => {
+        const position = toScreen(star);
+        const radius = CONSTELLATION_STAR_SIZES[star.size];
+
+        // Each star twinkles on its own beat, a little slower than the background ones.
+        const twinkle = 0.75 + 0.25 * Math.sin(view.time * 0.0012 + index * 1.7);
+        const opacity = twinkle * view.fade;
+
+        // Soft halo first, then the bright core on top.
+        context.beginPath();
+        context.arc(position.x, position.y, radius * 4, 0, Math.PI * 2);
+        context.fillStyle = `rgba(${constellation.color}, ${opacity * 0.14})`;
+        context.fill();
+
+        context.beginPath();
+        context.arc(position.x, position.y, radius, 0, Math.PI * 2);
+        context.fillStyle = `rgba(232, 237, 247, ${opacity})`;
+        context.fill();
+    });
+}
+
+function drawConstellationLabel(context, constellation, originX, originY, view) {
+
+    const labelY = originY + constellation.aspect * view.scale + 30;
+
+    context.font = '10px "Space Mono", monospace';
+    context.letterSpacing = "3px";
+    context.fillStyle = `rgba(${constellation.color}, ${0.6 * view.fade})`;
+    context.fillText(`${constellation.symbol}  ${constellation.name}`, originX, labelY);
+    context.letterSpacing = "0px";
+}
+
+
+/* ----------------------------------------
    ANIMATION LOOP
 ---------------------------------------- */
 
@@ -239,6 +389,8 @@ function drawFrame(galaxy, time) {
     galaxy.stars.forEach(star => {
         drawStar(context, star, time, window.scrollY, height);
     });
+
+    drawConstellations(galaxy, context, time);
 
     if (galaxy.shootingStar) {
         drawShootingStar(context, galaxy, time);
