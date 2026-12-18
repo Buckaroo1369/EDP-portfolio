@@ -1,0 +1,381 @@
+
+/* ========================================
+   JOURNEY PAGE — HERO
+======================================== */
+
+.journey-hero {
+    position: relative;
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    padding: 150px 0 110px;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            ellipse at 75% 45%,
+            rgba(39, 75, 130, 0.2),
+            transparent 60%
+        ),
+        var(--void);
+}
+
+.journey-hero-container {
+    position: relative;
+    z-index: 2;
+}
+
+.journey-hero h1 {
+    margin-top: 30px;
+    font-size: clamp(4rem, 8vw, 7rem);
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: -2px;
+}
+
+.journey-hero h1 span {
+    color: var(--stellar);
+    font-style: italic;
+}
+
+.journey-hero-container > p {
+    max-width: 480px;
+    margin-top: 30px;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.journey-hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 45px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+}
+
+.journey-coordinate {
+    position: absolute;
+    bottom: 30px;
+    left: 5%;
+    right: 5%;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+}
+
+/* ========================================
+   EDUCATION SECTION
+======================================== */
+
+.journey-education {
+    border-top: 1px solid var(--border);
+    background: rgba(11, 20, 40, 0.3);
+}
+
+.journey-section-heading {
+    max-width: 650px;
+    margin-bottom: 75px;
+}
+
+.journey-section-heading h2 {
+    margin-top: 25px;
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 400;
+    line-height: 1.05;
+}
+
+.journey-section-heading h2 span {
+    color: var(--stellar);
+    font-style: italic;
+}
+
+.journey-section-heading p {
+    max-width: 460px;
+    margin-top: 25px;
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* ========================================
+   EDUCATION TIMELINE
+======================================== */
+
+.education-timeline {
+    position: relative;
+    max-width: 900px;
+    margin-left: 10px;
+    padding-left: 45px;
+}
+
+.education-timeline::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    bottom: 35px;
+    left: 0;
+    width: 1px;
+    background: linear-gradient(
+        to bottom,
+        var(--gold),
+        rgba(102, 140, 203, 0.25)
+    );
+}
+
+.education-entry {
+    position: relative;
+    padding-bottom: 75px;
+}
+
+.timeline-marker {
+    position: absolute;
+    top: 5px;
+    left: -50px;
+    width: 11px;
+    height: 11px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    background: var(--void);
+}
+
+.timeline-marker span {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 10px var(--gold);
+}
+
+.education-period,
+.education-type {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.education-period {
+    margin-bottom: 10px;
+    color: var(--gold);
+}
+
+.education-type {
+    margin-bottom: 18px;
+    color: var(--stellar);
+}
+
+.education-content h3 {
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 500;
+}
+
+.education-program {
+    margin-top: 12px;
+    color: var(--moonlight);
+    font-size: 13px;
+}
+
+.education-content > p:last-child {
+    max-width: 650px;
+    margin-top: 20px;
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 700px) {
+    .journey-hero {
+        min-height: 75vh;
+        padding: 130px 0 110px;
+    }
+
+    .journey-hero h1 {
+        font-size: clamp(3.5rem, 12vw, 5rem);
+    }
+
+    .journey-coordinate {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .journey-section-heading {
+        margin-bottom: 55px;
+    }
+
+    .education-timeline {
+        padding-left: 35px;
+    }
+
+    .timeline-marker {
+        left: -40px;
+    }
+}
+
+/* ========================================
+   LEADERSHIP AND EXPERIENCE
+======================================== */
+
+.journey-experience {
+    border-top: 1px solid var(--border);
+    background: var(--void);
+}
+
+.experience-list {
+    border-top: 1px solid var(--border);
+}
+
+.experience-entry {
+    display: grid;
+    grid-template-columns: 0.55fr 1.45fr;
+    gap: 70px;
+    padding: 45px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.experience-date {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+}
+
+.experience-date span:first-child {
+    color: var(--gold);
+}
+
+.experience-category {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--stellar);
+}
+
+.experience-details h3 {
+    margin-top: 15px;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 500;
+}
+
+.experience-role {
+    margin-top: 10px;
+    color: var(--moonlight);
+    font-size: 13px;
+}
+
+.experience-details > p:last-child {
+    max-width: 650px;
+    margin-top: 20px;
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* ========================================
+   TRAINING AND DEVELOPMENT
+======================================== */
+
+.journey-training {
+    border-top: 1px solid var(--border);
+    background: rgba(11, 20, 40, 0.35);
+}
+
+.training-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+}
+
+.training-card {
+    position: relative;
+    min-height: 350px;
+    padding: 40px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: rgba(7, 12, 26, 0.35);
+    transition: background var(--transition);
+}
+
+.training-card:hover {
+    background: rgba(20, 36, 66, 0.4);
+}
+
+.training-number {
+    position: absolute;
+    top: 35px;
+    right: 35px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.training-symbol {
+    display: block;
+    margin-bottom: 25px;
+    color: var(--gold);
+    font-size: 27px;
+}
+
+.training-category {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--stellar);
+}
+
+.training-card h3 {
+    max-width: 400px;
+    margin-top: 15px;
+    font-size: 29px;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.training-card p {
+    margin-top: 18px;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.training-completion {
+    display: block;
+    margin-top: 30px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--gold);
+}
+
+/* ========================================
+   RESPONSIVE ADJUSTMENTS
+======================================== */
+
+@media (max-width: 700px) {
+    .experience-entry {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .training-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .training-card {
+        min-height: 320px;
+        padding: 30px;
+    }
+}
