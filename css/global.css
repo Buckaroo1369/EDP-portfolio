@@ -1,0 +1,183 @@
+
+/* ========================================
+   THE UNKNOWN — GLOBAL DESIGN SYSTEM
+======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+/* ROOT VARIABLES */
+
+:root {
+    --void: #070C1A;
+    --midnight: #0B1428;
+    --navy: #142442;
+
+    --stellar: #668CCB;
+    --moonlight: #C7D5EA;
+    --stardust: #E8EDF7;
+    --gold: #BDA477;
+
+    --muted: #8795AD;
+    --border: rgba(199, 213, 234, 0.12);
+
+    --font-heading: 'Cormorant Garamond', serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+
+    --transition: 0.35s ease;
+}
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--void);
+    color: var(--stardust);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* TYPOGRAPHY */
+
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+p {
+    color: var(--muted);
+}
+
+.mono {
+    font-family: var(--font-mono);
+}
+
+.accent {
+    color: var(--stellar);
+}
+
+.gold {
+    color: var(--gold);
+}
+
+/* REUSABLE LAYOUT */
+
+.container {
+    width: min(1200px, 90%);
+    margin-inline: auto;
+}
+
+.section {
+    padding: 120px 0;
+}
+
+.section-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--stellar);
+}
+
+/* BUTTONS */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 13px 25px;
+
+    border: 1px solid var(--border);
+    border-radius: 3px;
+
+    color: var(--stardust);
+    font-size: 13px;
+
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background: var(--stellar);
+    color: var(--void);
+    border-color: var(--stellar);
+}
+
+.btn-primary:hover {
+    background: transparent;
+    color: var(--moonlight);
+}
+
+.btn-outline:hover {
+    border-color: var(--stellar);
+    color: var(--stellar);
+}
+
+/* SUBTLE EFFECTS */
+
+::selection {
+    background: var(--stellar);
+    color: var(--void);
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--void);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--navy);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--stellar);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .section {
+        padding: 80px 0;
+    }
+
+    .container {
+        width: 88%;
+    }
+}
