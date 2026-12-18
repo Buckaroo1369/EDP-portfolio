@@ -239,6 +239,7 @@
     border: 1px solid rgba(199, 213, 234, 0.12);
     border-radius: 50%;
     pointer-events: none;
+    z-index: 3;     /* keeps the orbiters above the portrait's soft glow */
 }
 
 .orbit-outer {
@@ -253,33 +254,56 @@
 
 /* ========================================
    GLOWING ORBITING STAR
+
+   The star rides the outer ring exactly. How it works:
+
+   .orbit-outer    the tilted ring itself (squashed a little)
+   .orbit-spinner  an invisible square the size of the ring, which spins
+   .orbit-arm      a point sitting on the ring's right edge, so it
+                   gets carried around the ring as the spinner turns
+   .orbit-star     the star, which has to stay upright and undistorted
+                   even though everything above it is spinning and squashed
 ======================================== */
 
-.star-orbit-track {
+.orbit-spinner {
     position: absolute;
-    inset: 3%;
-    border-radius: 50%;
-    animation: star-orbit 18s linear infinite;
-    pointer-events: none;
-    z-index: 3;
+    inset: -0.5px;      /* lines the spinner up with the middle of the 1px ring line */
+    animation: orbit-spin 22s linear infinite;
 }
 
-.orbiting-star {
+.orbit-arm {
     position: absolute;
-    top: -9px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 20px;
-    color: #E8EDF7;
-    text-shadow:
-        0 0 5px #FFFFFF,
-        0 0 12px #668CCB,
-        0 0 25px #668CCB,
-        0 0 40px rgba(102, 140, 203, 0.7);
-    filter: drop-shadow(0 0 5px #668CCB);
+    top: 50%;
+    left: 100%;
+    width: 0;
+    height: 0;
+
+    /* Spins the opposite way at the same speed, so the star never tumbles. */
+    animation: orbit-spin 22s linear infinite reverse;
 }
 
-@keyframes star-orbit {
+.orbit-star {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 14px;
+    height: 14px;
+
+    /* Center the star on the ring, then undo the ring's tilt (-20deg)
+       and its squash (scaleY 0.92 becomes 1 / 0.92 = 1.087). */
+    transform: translate(-50%, -50%) scaleY(1.087) rotate(20deg);
+
+    background: var(--stardust);
+
+    /* A four-pointed sparkle instead of a text glyph, so it looks
+       the same on every device and font. */
+    clip-path: polygon(
+        50% 0%, 62% 38%, 100% 50%, 62% 62%,
+        50% 100%, 38% 62%, 0% 50%, 38% 38%
+    );
+}
+
+@keyframes orbit-spin {
     from {
         transform: rotate(0deg);
     }
@@ -488,7 +512,8 @@
 ======================================== */
 
 @media (prefers-reduced-motion: reduce) {
-    .star-orbit-track {
+    .orbit-spinner,
+    .orbit-arm {
         animation: none;
     }
 
