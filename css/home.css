@@ -379,6 +379,38 @@
 }
 
 /* ========================================
+   GOLD MOON
+   A small gold companion on the inner ring. It travels the other
+   way, and slower, so the two orbits never feel synchronized.
+   The inner ring is a true circle, so the moon needs no
+   counter-spin: a round dot looks the same from every angle.
+======================================== */
+
+.moon-spinner {
+    animation-duration: 38s;
+    animation-direction: reverse;
+}
+
+/* The moon has no comet tail. */
+.moon-spinner::before {
+    display: none;
+}
+
+.orbit-moon {
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    width: 7px;
+    height: 7px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow:
+        0 0 8px 2px rgba(189, 164, 119, 0.7),
+        0 0 20px rgba(189, 164, 119, 0.35);
+}
+
+/* ========================================
    PROFILE IMAGE
 ======================================== */
 
@@ -580,7 +612,8 @@
 @media (prefers-reduced-motion: reduce) {
     .orbit-spinner,
     .orbit-arm,
-    .orbit-star::before {
+    .orbit-star::before,
+    .moon-spinner {
         animation: none;
     }
 
