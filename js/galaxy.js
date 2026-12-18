@@ -70,7 +70,43 @@ const LEO = {
     ]
 };
 
-const CONSTELLATIONS = [LEO];
+// SAGITTARIUS: the archer, for the Green Archers. Green, naturally.
+// Its brightest stars form the famous "teapot" shape.
+
+const SAGITTARIUS = {
+    name: "SAGITTARIUS",
+    symbol: "\u2650\uFE0E",
+    color: "104, 178, 138",
+    anchor: { x: 0.05, y: 0.50 },
+    aspect: 0.854,
+
+    stars: {
+        alnasl:        { x: 1.000, y: 0.377, size: "mid" },     // the tip of the arrow
+        kausMedia:     { x: 0.751, y: 0.332, size: "mid" },
+        kausBorealis:  { x: 0.638, y: 0.000, size: "mid" },
+        phi:           { x: 0.349, y: 0.118, size: "small" },
+        nunki:         { x: 0.191, y: 0.066, size: "big" },
+        tau:           { x: 0.000, y: 0.169, size: "small" },
+        ascella:       { x: 0.071, y: 0.336, size: "mid" },
+        kausAustralis: { x: 0.700, y: 0.675, size: "big" },     // the bow, drawn back
+        eta:           { x: 0.806, y: 0.854, size: "small" }
+    },
+
+    lines: [
+        ["alnasl", "kausMedia"],
+        ["kausMedia", "kausBorealis"],
+        ["kausBorealis", "phi"],
+        ["phi", "nunki"],
+        ["nunki", "tau"],
+        ["tau", "ascella"],
+        ["ascella", "phi"],
+        ["ascella", "kausAustralis"],
+        ["kausAustralis", "kausMedia"],
+        ["kausAustralis", "eta"]
+    ]
+};
+
+const CONSTELLATIONS = [LEO, SAGITTARIUS];
 
 
 /* ----------------------------------------
